@@ -37,7 +37,7 @@
     "mutation": "bun run scripts/mutation.mjs"
   },
   "devDependencies": {
-    "@astrojs/compiler-rs": "0.5.3",
+    "@astrojs/compiler-rs": "0.6.0",
     "@fast-check/vitest": "0.6.1",
     "@lhci/cli": "0.16.1",
     "@stryker-mutator/core": "10.1.1",
@@ -50,9 +50,9 @@
     "eslint-plugin-astro": "3.2.3",
     "fast-check": "4.11.0",
     "html-validate": "11.27.0",
-    "lefthook": "2.3.1",
+    "lefthook": "2.3.2",
     "linkinator": "8.1.0",
-    "oxlint": "1.96.0",
+    "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",
     "prettier": "3.10.2",
     "prettier-plugin-astro": "1.1.2",
@@ -61,7 +61,7 @@
     "stylelint": "18.2.0",
     "stylelint-config-standard": "41.1.0",
     "typescript": "npm:@typescript/typescript6@6.0.2",
-    "typescript-eslint": "8.74.0",
+    "typescript-eslint": "8.75.0",
     "vitest": "5.1.2"
   },
   "overrides": {
