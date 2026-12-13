@@ -13,7 +13,7 @@ hycle ist eine Hypothese darüber, wie sich Arbeit verschiebt, wenn agentische S
 
 ## Seite ändern
 
-Ihr braucht [Bun](https://bun.sh) und für den Commit-Hook [gitleaks](https://github.com/gitleaks/gitleaks#installing).
+Ihr braucht [Bun](https://bun.sh) und für den Commit-Hook [betterleaks](https://github.com/betterleaks/betterleaks#installation).
 
 ```sh
 bun install
