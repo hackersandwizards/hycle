@@ -12,7 +12,7 @@
     "npm": "please-use-bun"
   },
   "scripts": {
-    "prepare": "lefthook install || exit 0",
+    "prepare": "[ \"$(git rev-parse --show-toplevel 2>/dev/null)\" = \"$(pwd -P)\" ] && git config core.hooksPath .githooks || true",
     "dev": "bun --bun astro dev",
     "build": "bun --bun astro build",
     "format": "prettier --write .",
@@ -50,7 +50,6 @@
     "eslint-plugin-astro": "3.2.3",
     "fast-check": "4.11.0",
     "html-validate": "11.28.0",
-    "lefthook": "2.3.2",
     "linkinator": "8.1.0",
     "oxlint": "1.97.0",
     "oxlint-tsgolint": "7.0.2009",

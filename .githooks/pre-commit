@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+set -eo pipefail
+
+command -v gitleaks >/dev/null 2>&1 || { echo 'pre-commit: install gitleaks (brew install gitleaks)' >&2; exit 1; }
+gitleaks git --pre-commit --staged --redact --verbose --no-banner --log-level warn
+
+[ -d node_modules ] || { echo 'pre-commit: run bun install in this checkout' >&2; exit 1; }
+
+git diff --cached --name-only -z --diff-filter=ACMR | (
+  prettier_files=()
+  css_files=()
+  while IFS= read -r -d '' path; do
+    case "$path" in
+      *.astro|*.html|*.css|*.js|*.mjs|*.ts|*.json|*.md|*.yml|*.yaml)
+        if ! git --literal-pathspecs diff --quiet -- "$path"; then
+          printf 'pre-commit: stage all changes to %s before formatting it\n' "$path" >&2
+          exit 1
+        fi
+        prettier_files+=("./$path")
+        ;;
+    esac
+    case "$path" in
+      *.css) css_files+=("./$path") ;;
+    esac
+  done
+
+  if (("${#prettier_files[@]}")); then
+    bun run prettier --write -- "${prettier_files[@]}"
+  fi
+  if (("${#css_files[@]}")); then
+    bun run stylelint --fix -- "${css_files[@]}"
+  fi
+  if (("${#prettier_files[@]}")); then
+    git --literal-pathspecs add -- "${prettier_files[@]}"
+  fi
+)
+
+exec bun run lint:staged

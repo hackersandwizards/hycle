@@ -19,9 +19,6 @@ concurrency:
   group: ci-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: ${{ github.ref != 'refs/heads/main' }}
 
-env:
-  LEFTHOOK: "0" # no git hooks during bun install in CI
-
 jobs:
   check:
     if: github.event_name != 'schedule'

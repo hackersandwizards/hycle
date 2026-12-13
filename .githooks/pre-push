@@ -1,0 +1,3 @@
+#!/bin/sh
+[ -d node_modules ] || { echo 'pre-push: run bun install in this checkout' >&2; exit 1; }
+exec bun run check:push "$@"
