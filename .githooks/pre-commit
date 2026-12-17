@@ -2,7 +2,8 @@
 set -eo pipefail
 
 command -v betterleaks >/dev/null 2>&1 || { echo 'pre-commit: install betterleaks (brew install betterleaks)' >&2; exit 1; }
-betterleaks git --pre-commit --staged --redact --verbose --no-banner --log-level warn
+git diff --cached --no-ext-diff --no-textconv --no-color --src-prefix=a/ --dst-prefix=b/ |
+  betterleaks stdin --git-diff --redact --no-banner --log-level warn
 
 [ -d node_modules ] || { echo 'pre-commit: run bun install in this checkout' >&2; exit 1; }
 
