@@ -48,7 +48,7 @@
     "dependency-cruiser": "18.9.1",
     "eslint": "10.17.0",
     "eslint-plugin-astro": "3.2.3",
-    "fast-check": "4.11.0",
+    "fast-check": "5.0.0",
     "html-validate": "11.29.0",
     "linkinator": "8.1.0",
     "oxlint": "1.98.0",
@@ -64,9 +64,9 @@
     "vitest": "5.1.2"
   },
   "overrides": {
-    "glob": "14.0.6",
-    "minimatch": "11.0.10",
+    "glob": "15.0.5",
+    "minimatch": "11.0.13",
     "basic-ftp": "6.2.6",
-    "typed-rest-client>qs": "6.17.1"
+    "typed-rest-client>qs": "6.17.2"
   }
 }
