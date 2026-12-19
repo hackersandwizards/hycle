@@ -1,3 +1,5 @@
 #!/bin/sh
 [ -d node_modules ] || { echo 'pre-push: run bun install in this checkout' >&2; exit 1; }
+# CI also runs audit, and a red check job skips the deploy without notice: catch it here.
+bun run --silent audit </dev/null || exit
 exec bun run check:push "$@"
