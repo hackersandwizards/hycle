@@ -49,7 +49,7 @@
     "eslint": "10.17.0",
     "eslint-plugin-astro": "3.2.3",
     "fast-check": "5.0.1",
-    "html-validate": "11.29.0",
+    "html-validate": "11.30.0",
     "linkinator": "8.1.0",
     "oxlint": "1.98.0",
     "oxlint-tsgolint": "7.1.2000",
