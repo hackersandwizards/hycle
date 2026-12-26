@@ -1,5 +1,6 @@
 #!/bin/sh
-[ -d node_modules ] || { echo 'pre-push: run bun install in this checkout' >&2; exit 1; }
+# push-own pushes from a fresh worktree, which has no node_modules yet.
+[ -d node_modules ] || bun install --frozen-lockfile </dev/null >&2 || exit
 # CI also runs audit, and a red check job skips the deploy without notice: catch it here.
 bun run --silent audit </dev/null || exit
 exec bun run check:push "$@"
